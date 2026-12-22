@@ -9,7 +9,7 @@ empty_board = [
     [0, 0, 0, 0]
 ]
 
-def calculate_board(board: list, move: int) -> list[list[int]]: 
+def calculate_board(board: list[list[int]], move: int) -> list[list[int]]: 
     '''
     Takes in Board as [][], and move, as int 0 - 3, and calculates the new board
     
@@ -17,14 +17,14 @@ def calculate_board(board: list, move: int) -> list[list[int]]:
     '''
     nBoard, inverse = abs_rotate_board(board, move)
 
-    cboard = 
+    cboard = "temp"
 
     fBoard, na = abs_rotate_board(cboard, inverse)
 
     return fBoard
 
 
-def abs_rotate_board(board: list, move: int) -> list[list[int]]:
+def abs_rotate_board(board: list[list[int]], move: int) -> list[list[int]]:
     '''
     Rotates a board to a known position, so comparitively everything is combined to one side
     '''
@@ -37,7 +37,7 @@ def abs_rotate_board(board: list, move: int) -> list[list[int]]:
         
     return board, inverse
 
-def rotate_board(board: list) -> list[list[int]]:
+def rotate_board(board: list[list[int]]) -> list[list[int]]:
     '''
     Rotates a board 90 degrees clockwise
     '''
@@ -50,7 +50,18 @@ def rotate_board(board: list) -> list[list[int]]:
     
     return rotatedBoard
 
-def merge_board(board: list) -> list[list[int]]:
+def merge_row(row: list[int]) -> list[int]:
+    tiles = [num for num in row if num != 0]
+    merged = []
+    for i in range(len(tiles)):
+        if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:
+            merged.append(tiles[i]*2)
+    
+    return row
+
+def merge_board(board: list[list[int]]) -> list[list[int]]:
+
+
     return board
 
 def get_board() -> list[list[int]]:
