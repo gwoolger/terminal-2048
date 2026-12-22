@@ -1,6 +1,6 @@
-score = 0
-highscore = 0
-highest_tile = 0
+iscore = 0
+ihighscore = 0
+ihighest_tile = 0
 
 empty_board = [
     [0, 0, 0, 0],
@@ -27,6 +27,14 @@ def abs_rotate_board(board: list, move: int) -> list[list[int]]:
     '''
     if move == 0:
         rotatedBoard = board
+    if move == 1:
+        rotatedBoard = rotate_board(board)
+    if move == 2:
+        rotatedBoard = rotate_board(rotate_board(board))
+
+    inverse = 4 - move
+    while move > 0:
+        
     
     return rotatedBoard
 
@@ -51,3 +59,12 @@ def get_board() -> list[list[int]]:
         [0, 0, 0, 0]
     ]
     return board
+
+def score():
+    return iscore
+
+def highscore():
+    return ihighscore
+
+def highest_tile():
+    return ihighest_tile
