@@ -8,6 +8,8 @@ def calculate_board(board: list[list[int]], move: int) -> list[list[int]]:
     
     Rotates the board first to a know positon, combines, then rotates back
     '''
+    global iscore, ihighscore
+
     nBoard, inverse = abs_rotate_board(board, move)
     cboard = merge_board(nBoard)
     fBoard, na = abs_rotate_board(cboard, inverse)
@@ -45,6 +47,8 @@ def rotate_board(board: list[list[int]]) -> list[list[int]]:
     return rotatedBoard
 
 def merge_row(row: list[int]) -> list[int]:
+    global iscore, ihighest_tile
+
     tiles = [num for num in row if num != 0]
     merged = []
     i = 0
