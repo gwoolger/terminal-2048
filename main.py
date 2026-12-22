@@ -1,4 +1,4 @@
-from interface import run_interface
+from interface import Terminal2048
 
 if __name__ == "__main__":
-    run_interface()         # lets pretend this exists
+    Terminal2048().run()         # lets pretend this exists
