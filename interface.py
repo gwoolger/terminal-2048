@@ -1,10 +1,7 @@
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, Footer, Header, Input, Static
-import logic
-
-score= 0
-highscore= 0
+from logic import *
 
 class Terminal2048(App):
     CSS_PATH = "style.tcss"
@@ -15,4 +12,4 @@ class Terminal2048(App):
             with Horizontal(id="score-bar"):
                 yield Static(f"Score: {score}", id="current-score")
                 yield Static(f"High Score: {highscore}", id="high-score")
-        yield Footer("Made by jw and gw")
+        yield Footer()
