@@ -1,24 +1,24 @@
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, Vertical
-from textual.widgets import Button, Footer, Header, Input, Static
+from textual.containers import Grid, Horizontal, Vertical
+from textual.widgets import Footer, Header, Static
 from logic import *
 
 class Terminal2048(App):
     CSS_PATH = "style.tcss"
     
     def compose(self) -> ComposeResult:
-        yield Header(Terminal2048)
+        yield Header()
         with Vertical(id="gamebox"):
             with Horizontal(id="score-bar"):
-                yield Static(f"Score: {score}", id="current-score")
-                yield Static(f"High Score: {highscore}", id="high-score")
-            with Grid(id="board")    
+                yield Static(f"Score: {score()}", id="current-score")
+                yield Static(f"High Score: {highscore()}", id="high-score")
+            with Grid(id="board"):
                 for r in range(4):
                     for c in range(4):
                         yield Static("", id=f"tile-{r}-{c}", classes="tile")
         yield Footer()
 
-        def on_mount(self) -> None:
+    def on_mount(self) -> None:
         self.update_board()
 
     def update_board(self) -> None:
