@@ -1,3 +1,8 @@
+score = 0
+highscore = 0
+highest_tile = 0
+
+
 def calculate_board(board: list, move: int) -> list[list[int]]: 
     '''
     Takes in Board as [][], and move, as int 0 - 3, and calculates the new board
@@ -27,3 +32,12 @@ def abs_rotate_board(board: list) -> list[list[int]]:
     rotatedBoard = board
     
     return rotatedBoard
+
+def score():
+    return score
+
+def highscore():
+    return highscore
+
+def highest_tile():
+    return highest_tile
