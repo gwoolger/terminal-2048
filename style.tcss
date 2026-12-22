@@ -29,3 +29,19 @@ Screen {
     text-style: bold;
     color: #FFA62B;
 }
+
+#board {
+    grid-size: 4 4;
+    grid-gutter: 1;
+    width: 1fr;
+    height 1fr:
+}
+
+.tile {
+    width: 100%;
+    height: 100%;
+    content-align: center middle;
+    text-style: bold;
+    background: #30363D;
+    border: solid #484F58;
+}

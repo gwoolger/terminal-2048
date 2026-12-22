@@ -12,4 +12,19 @@ class Terminal2048(App):
             with Horizontal(id="score-bar"):
                 yield Static(f"Score: {score}", id="current-score")
                 yield Static(f"High Score: {highscore}", id="high-score")
+            with Grid(id="board")    
+                for r in range(4):
+                    for c in range(4):
+                        yield Static("", id=f"tile-{r}-{c}", classes="tile")
         yield Footer()
+
+        def on_mount(self) -> None:
+        self.update_board()
+
+    def update_board(self) -> None:
+        board = get_board()
+        for r in range(4):
+            for c in range(4):
+                value = board[r][c]
+                tile = self.query_one(f"#tile-{r}-{c}", Static)
+                tile.update(str(value) if value != 0 else "")
