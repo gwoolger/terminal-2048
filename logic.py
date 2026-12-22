@@ -32,12 +32,3 @@ def abs_rotate_board(board: list) -> list[list[int]]:
     rotatedBoard = board
     
     return rotatedBoard
-
-def score():
-    return score
-
-def highscore():
-    return highscore
-
-def highest_tile():
-    return highest_tile
