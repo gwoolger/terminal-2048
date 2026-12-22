@@ -2,13 +2,6 @@ iscore = 0
 ihighscore = 0
 ihighest_tile = 0
 
-empty_board = [
-    [0, 0, 0, 0],
-    [0, 0, 0, 0],
-    [0, 0, 0, 0],
-    [0, 0, 0, 0]
-]
-
 def calculate_board(board: list[list[int]], move: int) -> list[list[int]]: 
     '''
     Takes in Board as [][], and move, as int 0 - 3, and calculates the new board
@@ -19,10 +12,13 @@ def calculate_board(board: list[list[int]], move: int) -> list[list[int]]:
     cboard = merge_board(nBoard)
     fBoard, na = abs_rotate_board(cboard, inverse)
 
+    if iscore > ihighscore:
+        ihighscore = iscore
+
     return fBoard
 
 
-def abs_rotate_board(board: list[list[int]], move: int) -> list[list[int]]:
+def abs_rotate_board(board: list[list[int]], move: int) -> tuple[list[list[int]], int]:
     '''
     Rotates a board to a known position, so comparitively everything is combined to one side
     '''
@@ -51,9 +47,13 @@ def rotate_board(board: list[list[int]]) -> list[list[int]]:
 def merge_row(row: list[int]) -> list[int]:
     tiles = [num for num in row if num != 0]
     merged = []
+    i = 0
     while i < len(tiles):
         if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:
             merged.append(tiles[i]*2)
+            iscore += tiles[i]*2
+            if tiles[i]*2 > ihighest_tile:
+                ihighest_tile = tiles[i]*2
             i += 2
         else:
             merged.append(tiles[i])
@@ -62,7 +62,7 @@ def merge_row(row: list[int]) -> list[int]:
     while len(merged) < 4:
         merged.append(0)
     
-    return row
+    return merged
 
 def merge_board(board: list[list[int]]) -> list[list[int]]:
     nBoard = [merge_row(row) for row in board]
