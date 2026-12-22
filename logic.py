@@ -24,7 +24,7 @@ def abs_rotate_board(board: list, move: int) -> list[list[int]]:
     
     return rotatedBoard
 
-def abs_rotate_board(board: list) -> list[list[int]]:
+def rotate_board(board: list) -> list[list[int]]:
     '''
     Rotates a board 90 degrees clockwise
     '''
@@ -32,3 +32,12 @@ def abs_rotate_board(board: list) -> list[list[int]]:
     rotatedBoard = board
     
     return rotatedBoard
+
+def get_board() -> list[list[int]]:
+    board = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+    ]
+    return board
