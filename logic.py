@@ -13,43 +13,45 @@ def calculate_board(board: list, move: int) -> list[list[int]]:
     '''
     Takes in Board as [][], and move, as int 0 - 3, and calculates the new board
     
+    Rotates the board first to a know positon, combines, then rotates back
     '''
+    nBoard, inverse = abs_rotate_board(board, move)
 
-    # Best way will likely be to rotate to a known orientation, then can work out the same way
+    cboard = 
 
-    newBoard = 2
-    return newBoard
+    fBoard, na = abs_rotate_board(cboard, inverse)
+
+    return fBoard
 
 
 def abs_rotate_board(board: list, move: int) -> list[list[int]]:
     '''
     Rotates a board to a known position, so comparitively everything is combined to one side
     '''
-    if move == 0:
-        rotatedBoard = board
-    if move == 1:
-        rotatedBoard = rotate_board(board)
-    if move == 2:
-        rotatedBoard = rotate_board(rotate_board(board))
 
     inverse = 4 - move
-    while move > 0:
+    inverse = 0 if inverse == 4 else inverse
+
+    for i in range(move):
+        board = rotate_board(board)
         
-    
-    return rotatedBoard
+    return board, inverse
 
 def rotate_board(board: list) -> list[list[int]]:
     '''
     Rotates a board 90 degrees clockwise
     '''
 
-    rotatedBoard = empty_board
+    rotatedBoard = [[0 for a in range(4)] for b in range(4)]
 
     for row in range(4):
         for col in range(4):
             rotatedBoard[col][3 - row] = board[row][col]
     
     return rotatedBoard
+
+def merge_board(board: list) -> list[list[int]]:
+    return board
 
 def get_board() -> list[list[int]]:
     board = [
