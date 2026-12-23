@@ -1,3 +1,2 @@
-__pycache__/*
-__pycache__/interface.cpython-315.pyc
-__pycache__/logic.cpython-315.pyc
+__pycache__/
+.vscode/
