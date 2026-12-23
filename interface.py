@@ -5,6 +5,7 @@ from logic import *
 
 class Terminal2048(App):
     CSS_PATH = "style.tcss"
+    BINDINGS = [("q", "quit", "Quit")]
     
     def compose(self) -> ComposeResult:
         yield Header()
