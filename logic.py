@@ -7,6 +7,8 @@ def calculate_board(board: list[list[int]], move: int) -> list[list[int]]:
     Takes in Board as [][], and move, as int 0 - 3, and calculates the new board
     
     Rotates the board first to a know positon, combines, then rotates back
+
+    Currently does not limit to digits 0-3 inclusive so can break if given invalid parameters
     '''
     global iscore, ihighscore
 
@@ -89,3 +91,30 @@ def highscore():
 
 def highest_tile():
     return ihighest_tile
+
+
+
+def test():
+    '''Testing to see whether the logic all works as expected.'''
+
+    board = [
+        [0, 0, 0, 2],
+        [0, 2, 0, 2],
+        [0, 0, 0, 0],
+        [2, 2, 2, 2]
+    ]
+
+    for row in board:
+        print(row)
+
+    move = 5
+
+    board = calculate_board(board, move)
+
+    print("\n" + str(move))
+
+    for row in board:
+        print(row)
+
+if __name__ == "__main__":
+    test()
