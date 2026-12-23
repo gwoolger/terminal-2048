@@ -29,3 +29,6 @@ class Terminal2048(App):
                 value = board[r][c]
                 tile = self.query_one(f"#tile-{r}-{c}", Static)
                 tile.update(str(value) if value != 0 else "")
+                tile.set_classes("tile")
+                if value != 0:
+                    tile.add_class(f"tile-{value}")
